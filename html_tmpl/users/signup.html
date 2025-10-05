@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp</title>
+    <link rel="stylesheet" href="/static/css/globals.css">
+    <link rel="stylesheet" href="/static/css/users.css">
+</head>
+<body>
+    <header>
+        <h1>Sign Up</h1>
+    </header>
+    <main>
+        <form action="/users/signup" method="post" class="signup-form">
+            <label for="username">Sign Up</label>
+
+            <div class="input-box">
+                <input type="text" name="username" id="username" placeholder=" " required>
+                <label for="username" class="labelDesc">Enter Your Name:</label>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password" id="password" placeholder=" " required>
+                <label for="password" class="labelDesc">Enter Your Password:</label>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="repeat-password" id="repeat-password" placeholder=" " required>
+                <label for="repeat-password" class="labelDesc">Repeat Your Password:</label>
+            </div>
+
+            <button type="submit">Sign Up</button>
+
+            <span class="redirect-text">
+                Already have an account? <a href="/Login">Login</a>
+            </span>
+        </form>
+    </main>
+    <footer>
+        <h3>&copy; Made cool things with a bit of coffee</h3>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddWare</title>
+    <link rel="stylesheet" href="/static/css/globals.css">
+    <link rel="stylesheet" href="/static/css/addClothes.css">
+    <link rel="icon" href="/static/assets/favicon.ico" />
+</head>
+<body>
+    <header>
+        <h1>Add Ware</h1>
+        <div class="hamburger">&#9776;</div>
+    </header>
+    <main>
+        <form action="" method="post">
+            <label for="product">Your Product: </label>
+            <select name="product" id="product">
+                <option value="T-Shirt">T-Shirt</option>
+                <option value="Jogginghose">Jogginghose</option>
+                <option value="Sweatshirt">Sweatshirt</option>
+                <option value="Pullover">Pullover</option>
+            </select>
+
+            <label for="size">Size: </label>
+            <input type="number" id="size" name="size" min="28" max="60" placeholder="Enter size">
+            <label for="color">Color: </label>
+            <input type="text" id="color" name="color" placeholder="Enter color">
+            <input type="text" id="description" name="description" placeholder="Type some description">
+            <div class="iputPrice">
+                <input type="text" id="price" name="price" required placeholder="Enter the price of your ware">
+                <select name="currency" id="currency">
+                    <option value="$">$</option>
+                </select>
+            </div>
+            <div class="imgSources">
+                <div class="imgSource">
+                    <input type="text" class="img__source" name="img__source" placeholder="Enter IMG URL">
+                    <button type="button" class="addImgSource">+</button>
+                </div>
+            </div>
+
+            <button type="submit">Add Product</button>
+        </form>
+
+        <aside>
+            <nav class="side-menu">
+                <ul>
+                </ul>
+            </nav>
+        </aside>
+    </main>
+    <footer>
+        <h3>&copy; Made cool things with a bit of coffee</h3>
+    </footer>
+    <script src="/static/js/index.js"></script>
+    <script src="/static/js/ClothesMenu.js"></script>
+</body>
+</html>

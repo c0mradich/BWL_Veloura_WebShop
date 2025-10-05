@@ -1,0 +1,105 @@
+body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100vh; /* центрирование по вертикали */
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe); /* мягкий фон */
+    background: url('https://briscoapparel.com/cdn/shop/collections/Troll_Face_750x.jpg?v=1745461624');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+main h1 {
+    font-size: 2rem;
+    color: #333;
+}
+
+main form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+main form label:nth-child(1) {
+    font-weight: 600;
+    font-size: 1.6rem;
+    padding: 5px 20px;
+    color: #444;
+    align-self: flex-start;
+}
+.input-box{
+    position: relative;
+}
+label.labelDesc{
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    padding: 0 5px;
+    color: #777;
+    font-size: 1rem;
+    pointer-events: none;
+    transition: 0.3s;
+}
+main form input {
+    padding: 10px 15px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+main form input:focus {
+    border-color: #6b6bdf;
+    box-shadow: 0 0 0 3px rgba(105, 105, 207, 0.3);
+    outline: none;
+}
+
+main form button {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background-color: rgb(105, 105, 207);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+main form button:hover {
+    background-color: rgb(85, 85, 190);
+    transform: translateY(-2px);
+}
+
+main form button:active {
+    transform: translateY(0);
+}
+
+.input-box input:focus + label,
+.input-box input:not(:placeholder-shown) + label {
+  top: 0;
+  left: 10px;
+  font-size: 0.8rem;
+  color: rgb(105, 105, 207);
+}

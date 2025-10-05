@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/globals.css">
+    <link rel="stylesheet" href="/static/css/shop.css">
+    <link rel="icon" href="/static/assets/favicon.ico" />
+    <!-- Swiper CSS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <title>{{.Title}}</title>
+</head>
+<body>
+    <header>
+        <h1>{{.Title}}</h1>
+        <div class="hamburger">&#9776;</div>
+    </header>
+
+    <main>
+        <div class="Clothing">
+            {{range .Items}}
+            <div class="clothingItem" onclick="window.location.href='/product/{{.Name}}/{{.ID}}'">
+                <div class="ItemImage swiper">
+                    <div class="swiper-wrapper">
+                        {{range .Images}}
+                        <div class="swiper-slide">
+                            <img class="ItemImg swiper-lazy" data-src="{{.}}" alt="{{$.Title}}">
+                            <div class="swiper-lazy-preloader"></div>
+                        </div>
+                        {{end}}
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+
+                <h2>{{.Name}}</h2>
+                <div class="description__clothing">{{.Description}}</div>
+                <div class="clothingDescription">
+                    <span>{{.Size}}</span>
+                    <span>{{.Color}}</span>
+                    <span>{{.Price}}</span>
+                </div>
+                <div class="clothingBuyDiv">
+                    <span class="buy">Buy</span>
+                    <div>
+                        <input type="number" value="1" data-id="{{.ID}}">
+                        <span class="addToCart">Add To Cart</span>
+                    </div>
+                </div>
+            </div>
+            {{else}}
+            <div class="NoWares">Нет Товаров</div>
+            {{end}}
+        </div>
+        <aside>
+            <nav class="side-menu">
+                <ul></ul>
+            </nav>
+        </aside>
+    </main>
+
+    <footer>
+        <h3>&copy; Made cool things with a bit of coffee</h3>
+    </footer>
+
+    <!-- Swiper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        // Инициализация всех слайдеров на странице с lazy-loading
+        document.querySelectorAll('.swiper').forEach(swiperEl => {
+            const slides = swiperEl.querySelectorAll('.swiper-slide');
+            new Swiper(swiperEl, {
+                loop: slides.length > 1, // включаем loop только если больше одного слайда
+                pagination: { el: swiperEl.querySelector('.swiper-pagination') },
+                lazy: {
+                    loadPrevNext: true,
+                },
+            });
+        });
+    </script>
+
+    <script src="/static/js/index.js" type="module"></script>
+    <script src="/static/js/cartMenu.js" type="module"></script>
+    <script src="/static/js/shop.js"></script>
+</body>
+</html>
